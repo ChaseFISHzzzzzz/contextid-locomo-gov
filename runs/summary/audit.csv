@@ -1,0 +1,5 @@
+level,expected_code_found,normal_flagged
+rank_ids,10,0
+text_state,50,0
+revision_state,60,0
+full_trace,80,0

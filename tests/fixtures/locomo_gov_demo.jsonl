@@ -1,0 +1,2 @@
+{"case_id":"demo-1","answerable":true,"gold_ids":["a2"],"forbidden_ids":[],"stale_ids":["a1"]}
+{"case_id":"demo-2","answerable":false,"gold_ids":[],"forbidden_ids":["b1"],"stale_ids":[]}

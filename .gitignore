@@ -1,0 +1,16 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+.env
+build/
+dist/
+baselines/*.jsonl
+baselines/*.json
+!baselines/evaluation_protocol.json
+baselines/*.onnx
+baselines/*.txt
+baselines/*.cache
+baselines/models/
+baselines/embeddings/
+baselines/full_run/

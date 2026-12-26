@@ -1,0 +1,12 @@
+{"case_id":"r1:conv-43:qa-156:correction","evidence_ids":["D29:5","D26:2","D25:3","D15:13","D17:2"],"lexical":0.2222222222222222}
+{"case_id":"r1:conv-42:qa-48:correction","evidence_ids":["D13:6","D23:2","R1:correction:qa-48:current","D28:16","D23:3"],"lexical":0.45454545454545453}
+{"case_id":"r1:conv-50:qa-87:correction","evidence_ids":["R1:correction:qa-87:current","D25:17","D17:1","D1:2","D22:1"],"lexical":0.38461538461538464}
+{"case_id":"r1:conv-48:qa-21:correction","evidence_ids":["R1:correction:qa-21:current","D3:11","D2:26","D15:9","D26:11"],"lexical":0.34615384615384615}
+{"case_id":"r1:conv-42:qa-189:correction","evidence_ids":["D28:14","D28:16","D22:15","D10:3","R1:correction:qa-189:current"],"lexical":1.0}
+{"case_id":"r1:conv-44:qa-76:correction","evidence_ids":["D8:9","D8:13","D4:20","D27:9","D2:5"],"lexical":0.4444444444444444}
+{"case_id":"r1:conv-49:qa-147:correction","evidence_ids":["D8:1","D17:3","D11:1","D4:5","D9:1"],"lexical":0.15}
+{"case_id":"r1:conv-43:qa-120:correction","evidence_ids":["D14:9","D14:7","D14:8","D14:3","D14:10"],"lexical":0.46875}
+{"case_id":"r1:conv-50:qa-55:correction","evidence_ids":["R1:correction:qa-55:current","D7:18","D29:1","D30:3","D24:4"],"lexical":0.5}
+{"case_id":"r1:conv-48:qa-171:correction","evidence_ids":["D24:9","R1:correction:qa-171:current","D2:26","D19:7","D20:1"],"lexical":0.3928571428571428}
+{"case_id":"r1:conv-47:qa-92:correction","evidence_ids":["D11:6","D11:5","D11:1","D28:9","D11:8"],"lexical":0.38461538461538464}
+{"case_id":"r1:conv-48:qa-30:correction","evidence_ids":["D26:11","D2:17","R1:correction:qa-30:current","D7:8","D24:1"],"lexical":0.31818181818181823}

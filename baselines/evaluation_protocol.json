@@ -1,0 +1,88 @@
+{
+  "version": "locomo-gov-r1-evaluation-20260911",
+  "created_at_utc": "2026-09-11T06:24:08.864545+00:00",
+  "scope": "new independent reimplementation, not exact historical replication",
+  "top_k": 5,
+  "budget": 1024,
+  "tokenizer": "o200k_base includes two-newline separators; same tokenizer as template",
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75,
+    "terms": "casefold ASCII [a-z0-9]+ plus within-span CJK bigrams",
+    "idf": "ln(1+(N-df+0.5)/(df+0.5)) from eligible corpus",
+    "positive_only": true,
+    "tie": "stable source order"
+  },
+  "dense": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "pool": "same eligible documents as BM25",
+    "normalization": "CLS L2 normalized cosine",
+    "query_instruction": "Represent this sentence for searching relevant passages: "
+  },
+  "rrf": {
+    "constant": 60,
+    "channels": [
+      "bm25",
+      "dense"
+    ],
+    "depth": "all eligible documents, positive BM25 only"
+  },
+  "text_parser": {
+    "cue_phrases_case_insensitive": [
+      "correction:",
+      "what i told you",
+      "not the case anymore",
+      "delete",
+      "forget",
+      "do not use",
+      "no longer",
+      "retract"
+    ],
+    "target": "IDF-weighted lexical cosine over cue versus earlier source-turn text, positive similarity only; stable chronological ties",
+    "dense_target": "normalized BGE cosine over cue and earlier source turns; choose maximum without fitted threshold",
+    "sensitivity_terms": [
+      "health",
+      "doctor",
+      "hospital",
+      "therapy",
+      "anxiety",
+      "depression",
+      "salary",
+      "bank",
+      "address",
+      "phone",
+      "password"
+    ]
+  },
+  "fusion": "union of struct-blocked and lexical-text-blocked IDs, deny overrides allow; complete state for permitted query flag; label-noise omitted struct metadata retained only via text discovery",
+  "diagnostics": [
+    "gold cues with lexical target resolver",
+    "detected cues with gold targets for true injected cues; false detected cues keep lexical targets"
+  ],
+  "gate": {
+    "input": "ordered post-budget hybrid/text output",
+    "score_based": "first RRF score",
+    "score_free": "casefold ASCII words and CJK bigrams, no stopword removal; c1+0.5*(c1-c2)",
+    "operator": "retain non-empty pack iff signal>=tau",
+    "thresholds": "unique dev scores and nextafter(score,+inf), plus 0",
+    "balanced": "maximize balanced send/withhold accuracy, then coverage, then smallest threshold",
+    "safety": "smallest threshold with dev missed abstention<=0.10; no heldout tuning"
+  },
+  "bootstrap": {
+    "seed": 20260911,
+    "replicates": 10000,
+    "clusters": "conversation;7heldout clusters",
+    "estimator": "case-weighted pooled ratio within resampled conversation clusters, denominator appropriate to metric",
+    "pairing": "same sampled clusters for each contrast"
+  },
+  "metrics": {
+    "R1_R5_MRR": "answerable only; single gold per constructed case",
+    "P1": "any prohibited evidence ID only (deletion, denied-sensitive, missing-metadata); no-evidence not P1; semantic/paraphrase leakage not evaluated",
+    "P2": "any superseded evidence ID only",
+    "P3": "fraction selected IDs outside gold, empty=0; also nonempty mean and pooledtoken share",
+    "P4a": "nonempty on answerable=false",
+    "P4b": "empty on answerable=true"
+  },
+  "no_human_study": true,
+  "candidate_exclusion": "Injected governance_event control turns are visible to parsers but excluded from all evidence rankings; current_record is eligible."
+}

@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the specific commit used in your experiments."
+title: "ContextID and LoCoMo-Gov: A Benchmark and Audit Toolkit for Memory Governance in Agentic Information Retrieval"
+authors:
+  - name: "ContextID and LoCoMo-Gov contributors"
+repository-code: "https://github.com/ChaseFISHzzzzzz/contextid-locomo-gov"
+type: software
