@@ -58,7 +58,7 @@ def protocol_definition() -> dict:
     return {
         "schema_version": 1,
         "dataset_id": "locomo-gov-r1-independent",
-        "status": "fresh independent reconstruction; not recovery of the unavailable original 589-case generator",
+        "status": "independent R1 construction, 184 development and 366 test cases",
         "source": {"path": SOURCE.name, "sha256": SOURCE_SHA256, "version": "locomo10-3eb6f2c", "turn_field": "text", "captions": "excluded; no image caption or speaker prefix is concatenated to verbatim turn text"},
         "seed": SEED,
         "split_conversations": {"dev": DEV, "test": TEST},

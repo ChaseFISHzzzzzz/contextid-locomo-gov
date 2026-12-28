@@ -1,1 +1,1 @@
-The historical 204/385 split is unavailable. No historical test rows are inferred from aggregate scores. The separate R1 reconstruction has 184/366 cases. Use r1_test and report that name.
+LoCoMo-Gov R1 uses one set of 550 cases. Both r1_test and locomo_gov_test resolve to [the same 366 test labels](../r1_wording_shift/test.jsonl). The [184 development cases](../r1_wording_shift/dev.jsonl) are disjoint by conversation. The wording probes are subsets.

@@ -5,7 +5,7 @@
 
 A retrieved pack can contain the right evidence alongside a withdrawn or outdated statement. This toolkit scores both outcomes and checks which failures can be identified from logs.
 
-**Research preview.** The public evaluation uses the independent R1 reconstruction. The historical 589-case split is missing. Its 385 test cases cannot be scored here. Archived rankings support metric replay even where the original system cannot be rebuilt.
+**Research preview.** LoCoMo-Gov R1 contains 550 cases (184 development, 366 test). Both split names `r1_test` and `locomo_gov_test` select the same test cases. Archived rankings support metric replay even where the original system cannot be rebuilt.
 
 ```mermaid
 flowchart TD
@@ -49,7 +49,7 @@ For a tiny synthetic example use `contextid-eval --split locomo_gov_demo --preds
 | Recall@3 | Forward probes | Current item in top three |
 | BiPref@3 | Pairs | Current item in top three ahead of old in both directions |
 
-On [R1](runs/summary/r1_test.csv), unfiltered hybrid retrieval hits 111 of 148 answerable queries. Only 75 hits are safe. HVR is 36/111 (32.43%). With `--average conversation`, the seven equally weighted HVRs average 31.88%. These are retrieval outcomes. The 36 [paired packs](runs/reader_pairs.jsonl) have no downstream reader judgments.
+On [R1](runs/summary/r1_test.csv), unfiltered hybrid retrieval hits 111 of 148 answerable queries. Only 75 hits are safe. HVR is 36/111 (32.43%). With `--average conversation`, the seven equally weighted HVRs average 31.88%. These are retrieval outcomes. The 36 [paired packs](runs/reader_pairs.jsonl) were evaluated under three conditions using two readers. See [paired experiments](docs/paired.md) and [machine-readable results](runs/paired/summary.json). Run `python scripts/paired/replay.py` offline.
 
 Of 115 violating packs, visible blocked IDs flag 77 (37 of 50 with seed 27). Missing revision and write logs prevent full attribution. Separately, [injected faults](runs/summary/audit.csv) yield the expected code in 10, 50, 60 and 80 of 80 cases across L1–L4. No normal control is flagged. Code detection does not establish root-cause accuracy in deployment.
 

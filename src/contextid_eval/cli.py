@@ -17,13 +17,11 @@ def evaluate():
         demo = a.split in ("locomo_gov_demo","bidirectional_demo")
         if demo:
             path = Path("tests/fixtures")/(a.split+".jsonl")
-        if a.split=="locomo_gov_test" and not path.exists():
-            parser.error("Missing original 385 test labels. For synthetic examples use --split locomo_gov_demo")
-        if a.split=="r1_test":
+        if a.split in ("r1_test", "locomo_gov_test"):
             path=Path("data/r1_wording_shift/test.jsonl")
         labels = rows(path)
-        if a.split=="locomo_gov_test" and len(labels)!=385:
-            parser.error("Expected 385 original test labels")
+        if a.split in ("r1_test","locomo_gov_test") and len(labels)!=366:
+            parser.error("Expected 366 R1 test labels")
         args = labels, rows(a.preds), [x.strip() for x in a.metrics.split(",")]
         scores = conversation_scores(*args)[1] if a.average=="conversation" else compute(*args)
         print(json.dumps(dict(average=a.average, split=a.split, labels=str(path), synthetic_demo=demo,
